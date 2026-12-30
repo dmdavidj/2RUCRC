@@ -165,7 +165,7 @@ print("\n" + "=" * 72)
 print("[핵심지표 ③] 같은 해, 같은 사람 — 자를 바꾸면 결과가 달라지는가 (25-29세, 2025년)")
 print("=" * 72)
 
-d = m[(m.age == '130') & (~m.is_within_sido)]
+d = m[(m.year == 2025) & (m.age == '130') & (~m.is_within_sido)]
 
 # 시도 기준
 sido_in = d.groupby('dest_nm').n.sum()
