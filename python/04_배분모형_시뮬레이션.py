@@ -136,8 +136,10 @@ reg.to_csv(os.path.join(OUT, "배분시뮬레이션_권역요약.csv"), index=Fa
 
 # ── 민감도 분석: 기본배분비중 ALPHA, 지표가중 W1을 흔들어 결론 안정성 확인 ──
 print("\n" + "=" * 90)
-print("[민감도] 파라미터를 바꿔도 '대구 감액·경북 증액' 방향이 유지되는가")
+print("[민감도] 파라미터를 바꿔도 시·도별 증감 방향이 유지되는가")
 print("=" * 90)
+# 논문 <표 4>에 제시한 10개 시·도
+SENS_SIDO = ['강원', '전남', '전북', '부산', '광주', '경북', '대구', '인천', '울산', '세종']
 sens = []
 for a in [0.3, 0.5, 0.7]:
     for w1 in [0.5, 0.7, 0.9]:
@@ -149,8 +151,7 @@ for a in [0.3, 0.5, 0.7]:
         d = (alloc_p - alloc_c)
         d.index = w['시도'].values
         sens.append({'ALPHA': a, 'W1': w1,
-                     '대구_증감': round(d['대구'], 1), '경북_증감': round(d['경북'], 1),
-                     '세종_증감': round(d['세종'], 1), '전남_증감': round(d['전남'], 1)})
+                     **{f'{s}_증감': round(d[s], 1) for s in SENS_SIDO}})
 sens = pd.DataFrame(sens)
 print(sens.to_string(index=False))
 sens.to_csv(os.path.join(OUT, "배분시뮬레이션_민감도.csv"), index=False, encoding='utf-8-sig')
