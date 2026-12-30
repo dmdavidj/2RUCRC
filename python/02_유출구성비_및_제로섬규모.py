@@ -17,8 +17,8 @@ sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding='utf-8')
 pd.set_option('display.width', 250)
 pd.set_option('display.unicode.east_asian_width', True)
 
-BASE = r"c:\Users\admin\Downloads\지역대학연구"
-OUT = os.path.join(BASE, "데이터", "가공")
+BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))  # 저장소 최상위 폴더
+OUT = os.path.join(BASE, "data", "Processed_data")
 
 m = pd.read_parquet(os.path.join(OUT, "이동_시도격자.parquet"))
 AGE = '130'          # 25-29세

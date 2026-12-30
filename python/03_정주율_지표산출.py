@@ -19,9 +19,9 @@ sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding='utf-8')
 pd.set_option('display.width', 250)
 pd.set_option('display.unicode.east_asian_width', True)
 
-BASE = r"c:\Users\admin\Downloads\지역대학연구"
-RAW = os.path.join(BASE, "데이터", "원자료")
-OUT = os.path.join(BASE, "데이터", "가공")
+BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))  # 저장소 최상위 폴더
+RAW = os.path.join(BASE, "data", "rawdata")
+OUT = os.path.join(BASE, "data", "Processed_data")
 
 # 인구표 코드 → 표준 약칭
 POP_CODE = {'11': '서울', '21': '부산', '22': '대구', '23': '인천', '24': '광주',

@@ -15,9 +15,9 @@ sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding='utf-8')
 pd.set_option('display.width', 200)
 pd.set_option('display.unicode.east_asian_width', True)
 
-BASE = r"c:\Users\admin\Downloads\지역대학연구"
-RAW = os.path.join(BASE, "데이터", "원자료")
-OUT = os.path.join(BASE, "데이터", "가공")
+BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))  # 저장소 최상위 폴더
+RAW = os.path.join(BASE, "data", "rawdata")
+OUT = os.path.join(BASE, "data", "Processed_data")
 os.makedirs(OUT, exist_ok=True)
 
 # ─────────────────────────────────────────────

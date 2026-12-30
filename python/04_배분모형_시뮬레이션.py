@@ -37,8 +37,8 @@ sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding='utf-8')
 pd.set_option('display.width', 260)
 pd.set_option('display.unicode.east_asian_width', True)
 
-BASE = r"c:\Users\admin\Downloads\지역대학연구"
-OUT = os.path.join(BASE, "데이터", "가공")
+BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))  # 저장소 최상위 폴더
+OUT = os.path.join(BASE, "data", "Processed_data")
 
 TOTAL = 4000.0  # 억원 (성과평가 환류 총액)
 
@@ -84,7 +84,7 @@ w['현행지표_시도순유입률'] = w['시도순'] / w['pop'] * 1000
 w['z_현행'] = mm(w['현행지표_시도순유입률'])                 # 현행 성과지수(0~1)
 
 # ── 배분구조: 기본배분(청년인구 비례) + 성과배분(성과지수 비례) ──
-#    실제 국고보조 인센티브가 '기준수요 + 성과'로 구성되는 점을 반영.
+#    배분 구조(기본배분+성과배분)와 비율은 비교를 위한 저자의 가정이다.
 #    ALPHA = 기본배분 비중. 두 시나리오(현행/제안)에 동일 구조를 적용하여
 #    '지표 교체' 효과만 분리한다.
 ALPHA = 0.5
